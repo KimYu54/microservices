@@ -1,0 +1,17 @@
+# .yml is more intuitive and can be used by docker and other cloud services compared to .properties
+server:
+  port: 8080
+spring:
+  datasource: #endpoint details when connect to internal db
+    url: jdbc:h2:mem:testdb
+    driverClassName: org.h2.Driver
+    username: sa
+    password: ''
+  h2:
+    console:
+      enabled: true #enable h2 console to view the db
+  jpa: #h2 db delete the table every time the server shut down
+    database-platform: org.hibernate.dialect.H2Dialect
+    hibernate:
+      ddl-auto: update #if no table then automaticly create based on the instruction given during start up
+    show-sql: true
